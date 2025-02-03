@@ -74,10 +74,12 @@ class ControlPanel:
                 Graph().by_agency_category_description(agency, category, detail_description)
 
     def agency_screen(self, agency_for_categories=None, category_for_detail_description=None):
-        def button_clicked(agency):
+        def button_clicked(agency, button):
             nonlocal selected_agency, clicked
             selected_agency = agency
             clicked = True
+            button.config(bg="yellow", fg="black", text="Loading...")
+            self.root.update()
         self.clear_screen()
         if not agency_for_categories and not category_for_detail_description:
             agencies = Graph().df['Agency Name'].unique()
@@ -88,7 +90,8 @@ class ControlPanel:
         selected_agency = None
         clicked = False
         for i, agency in enumerate(agencies):
-            button = tk.Button(self.frame, text=agency, padx=20, pady=10, bg="#3498db", fg="white", relief="flat", command=lambda agency=agency: button_clicked(agency))
+            button = tk.Button(self.frame, text=agency, padx=20, pady=10, bg="#3498db", fg="white", relief="flat")
+            button.config(command=lambda agency=agency, button=button: button_clicked(agency, button))
             button.grid(row=i // 3, column=i % 3, padx=10, pady=10, sticky='nsew')
         back_button = tk.Button(self.frame, text="Back", padx=20, pady=10, bg="#e74c3c", fg="white", relief="flat", command=lambda: self.back(agency_for_categories, category_for_detail_description))
         back_button.grid(row=len(agencies) // 3, column=1, padx=10, pady=10, sticky='nsew')
