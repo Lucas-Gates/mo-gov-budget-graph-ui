@@ -30,7 +30,7 @@ class ControlPanel:
         if self.year:
             button5 = tk.Button(self.frame, text="By Agency Category Detail Description", padx=20, pady=10, bg="#3498db", fg="white", relief="flat", command=self.sort_by_agency_category_detail_description)
             button5.pack(side="left", padx=10, pady=20)
-            button4 = tk.Button(self.frame, text="Back", padx=20, pady=10, bg="#e74c3c", fg="white", relief="flat", command=lambda: self.back(None))
+            button4 = tk.Button(self.frame, text="Back", padx=20, pady=10, bg="#e74c3c", fg="white", relief="flat", command=lambda: self.year_back())
         else:
             button4 = tk.Button(self.frame, text="By Year", padx=20, pady=10, bg="#3498db", fg="white", relief="flat", command=self.sort_by_year)
         button4.pack(side="left", padx=10, pady=20)
@@ -43,13 +43,19 @@ class ControlPanel:
     def sort_by_agency_category(self):
         while True:
             selected_agency = self.agency_screen(None)
-            Graph().by_agency_category(selected_agency)
+            if self.year:
+                Graph().by_year(selected_agency)
+            else:
+                Graph().by_agency_category(selected_agency)
 
     def sort_by_agency_category_description(self):
         agency = self.agency_screen(None)
         while True:
             category = self.agency_screen(agency)
-            Graph().by_agency_category_description(agency, category)
+            if self.year:
+                Graph().by_year(agency, category)
+            else:
+                Graph().by_agency_category_description(agency, category)
 
     def sort_by_year(self):
         self.year = True
@@ -96,16 +102,16 @@ class ControlPanel:
         for widget in self.frame.winfo_children():
             widget.destroy()
 
-    def back(self, category_screen, detail_description_screen=None):
+    def back(self, category_screen=None, detail_description_screen=None):
         self.clear_screen()
         if not category_screen and not detail_description_screen:
-            self.year = False
             self.main()
+        elif detail_description_screen:
+            self.sort_by_agency_category_detail_description(category_screen)
         else:
-            if detail_description_screen:
-                self.sort_by_agency_category_detail_description(category_screen)
-            else:
-                self.sort_by_agency_category_description()
+            self.sort_by_agency_category_description()
 
-if __name__ == "__main__":
-    ControlPanel()
+    def year_back(self):
+        self.year = False
+        self.clear_screen()
+        self.main()

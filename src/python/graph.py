@@ -52,8 +52,10 @@ class Graph:
                     filtered_data = filtered_data[filtered_data['Category Description'] == category_description]
                 if detail_description:
                     filtered_data = filtered_data[filtered_data['Detail Description'] == detail_description]
-                filtered_data['Year'] = year
-                all_data.append(filtered_data)
+                if not filtered_data.empty:
+                    filtered_data = filtered_data.copy() 
+                    filtered_data.loc[:, 'Year'] = year 
+                    all_data.append(filtered_data)
 
         if all_data:
             combined_data = pd.concat(all_data)
@@ -70,3 +72,4 @@ class Graph:
             plt.ylabel('Total Payments')
             plt.xticks(rotation=45, ha='right')
             plt.tight_layout()
+            plt.show()
