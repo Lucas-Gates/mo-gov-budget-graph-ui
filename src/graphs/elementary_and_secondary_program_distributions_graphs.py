@@ -19,20 +19,26 @@ def by_year(agency_name, category_description=None, detail_description=None):
                 all_data.append(filtered_data)
 
     if all_data:
-                combined_data = pd.concat(all_data)
-                grouped_data = combined_data.groupby('Year')['Payments Total'].sum()
-                plt.figure(figsize=(12, 6))
-                grouped_data.plot(kind='bar', color='lightblue')
-                title = f'Total Payments by Year in {agency_name.lower().title()}'
-                if category_description:
-                    title += f' - {category_description.lower().title()}'
-                if detail_description:
-                    title += f' - {detail_description.lower().title()}'
-                plt.title(title)
-                plt.xlabel('Year')
-                plt.ylabel('Total Payments')
-                plt.xticks(rotation=45, ha='right')
-                plt.tight_layout()
-                plt.show()
+        combined_data = pd.concat(all_data)
+        grouped_data = combined_data.groupby('Year')['Payments Total'].sum()
+        plt.figure(figsize=(12, 6))
+        grouped_data.plot(kind='line', color='lightblue')
+        title = f'Total Payments by Year in {agency_name.lower().title()}'
+        if category_description:
+            title += f' - {category_description.lower().title()}'
+        if detail_description:
+            title += f' - {detail_description.lower().title()}'
+        plt.title(title)
+        plt.xlabel('Year')
+        plt.ylabel('Total Payments')
+        plt.xticks(rotation=45, ha='right')
+        plt.tight_layout()
+        plt.show()
 
-by_year('Elementary and Secondary Education', "Program Distributions")
+def main():
+
+    by_year('ELEMENTARY AND SECONDARY EDUCATION', "PROGRAM DISTRIBUTIONS")
+    print("Elementary and Secondary Education - Program Distributions")
+
+if __name__ == "__main__":
+    main()
