@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 
 def by_year(agency_name, category_description=None, detail_description=None):
     all_data = []
-    for year in range(2000, 2024):
+    for year in range(2000, 2025):
         file_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", f'{year}_State_Expenditures.csv')
         if os.path.exists(file_path):
             df = pd.read_csv(file_path)
@@ -22,7 +22,7 @@ def by_year(agency_name, category_description=None, detail_description=None):
         combined_data = pd.concat(all_data)
         grouped_data = combined_data.groupby('Year')['Payments Total'].sum()
         plt.figure(figsize=(12, 6))
-        grouped_data.plot(kind='line', color='red')
+        grouped_data.plot(kind='line', color='orange')
         title = f'Total Payments by Year in {agency_name.lower().title()}'
         if category_description:
             title += f' - {category_description.lower().title()}'
@@ -37,7 +37,7 @@ def by_year(agency_name, category_description=None, detail_description=None):
 
 def main():
 
-    by_year('ELEMENTARY AND SECONDARY EDUCATION', "PROGRAM DISTRIBUTIONS")
+    by_year('ELEMENTARY AND SECONDARY EDUCATION', "PROGRAM DISTRIBUTIONS", "PUBLIC ASSISTANCE PAYMENTS")
 
 if __name__ == "__main__":
     main()
