@@ -22,7 +22,7 @@ def by_year(agency_name, category_description=None, detail_description=None):
         combined_data = pd.concat(all_data)
         grouped_data = combined_data.groupby('Year')['Payments Total'].sum()
         plt.figure(figsize=(12, 6))
-        grouped_data.plot(kind='line', color='orange')
+        grouped_data.plot(kind='bar', color='orange')
         title = f'Total Payments by Year in {agency_name.lower().title()}'
         if category_description:
             title += f' - {category_description.lower().title()}'
