@@ -37,8 +37,8 @@ def by_year(agency_name, category_description=None, detail_description=None):
 
 def main():
 
-    by_year('ELEMENTARY AND SECONDARY EDUCATION', "PROGRAM DISTRIBUTIONS")
-    print("Elementary and Secondary Education - Program Distributions")
+    by_year('NATURUAL RESOURCES', "PROGRAM DISTRIBUTIONS")
+    print("Natural Resources - Program Distributions")
 
 if __name__ == "__main__":
     main()
